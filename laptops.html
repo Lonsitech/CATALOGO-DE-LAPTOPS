@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MACALIEN - Catálogo de Laptops Gamers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1f1f1f 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            padding: 2rem 0;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #00ff88;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #cccccc;
+        }
+
+        .filters {
+            padding: 2rem;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #00ff88;
+            color: #0f0f23;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .laptop-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .laptop-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ff88;
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.2);
+        }
+
+        .laptop-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #3a3a3a, #4a4a4a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .laptop-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+        }
+
+        .laptop-image.no-image {
+            font-size: 4rem;
+        }
+
+        .laptop-image.no-image::before {
+            content: '💻';
+            filter: hue-rotate(120deg) brightness(1.2);
+        }
+
+        .laptop-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.2), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .laptop-info {
+            padding: 1.5rem;
+        }
+
+        .laptop-brand {
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .laptop-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+            color: #ffffff;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .spec-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.8rem;
+            border-radius: 8px;
+            border-left: 3px solid #00ff88;
+        }
+
+        .spec-label {
+            font-size: 0.8rem;
+            color: #cccccc;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .spec-value {
+            font-weight: bold;
+            color: #ffffff;
+            margin-top: 0.2rem;
+        }
+
+        .price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .buy-btn {
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            color: #0f0f23;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .performance-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge-gaming { background: #ff3366; color: white; }
+        .badge-pro { background: #9966ff; color: white; }
+        .badge-ultra { background: #ffaa00; color: white; }
+        .badge-basicas { background: #00ccaa; color: white; }
+
+        @media (max-width: 768px) {
+            .catalog-grid {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .filters {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>👽 MACALIEN</h1>
+        <p>Laptops Gaming de Alto Rendimiento</p>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterLaptops('all')">Todos</button>
+        <button class="filter-btn" onclick="filterLaptops('basicas')">Básicas</button>
+        <button class="filter-btn" onclick="filterLaptops('gaming')">Gaming</button>
+        <button class="filter-btn" onclick="filterLaptops('pro')">Pro Gaming</button>
+        <button class="filter-btn" onclick="filterLaptops('ultra')">Ultra Gaming</button>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid">
+        <!-- Las laptops se generarán aquí -->
+    </div>
+
+    <script>
+        const laptops = [
+            {
+                id: 1,
+                brand: "DELL",
+                name: "Inspiron 15",
+                image: "https://m.media-amazon.com/images/I/813xnGEd2JL.jpg", // ← Reemplaza con la URL de la imagen
+                category: "basicas",
+                processor: "Intel i5-1235U",
+                gpu: "Intel UHD Graphics",
+                ram: "8GB DDR4",
+                storage: "512GB SSD",
+                display: "15.6\" HD",
+                price: 1850,
+                badge: "basicas"
+            },
+            {
+                id: 2,
+                brand: "LENOVO",
+                name: "V15",
+                image: "https://www.notebookcheck.org/uploads/tx_nbc2/LenovoV15-IWL__1_.JPG", // ← Reemplaza con la URL de la imagen
+                category: "basicas",
+                processor: "Intel i3-1215U",
+                gpu: "Intel® UHD Graphics",
+                ram: "8GB DDR4",
+                storage: "256GB SSD",
+                display: "15.6\" FHD",
+                price: 1350,
+                badge: "basicas"
+            },
+            {
+                id: 3,
+                brand: "LENOVO",
+                name: "V15",
+                image: "https://www.serversdirect.co.uk/Images/83A100H9UK_3_Supersize.jpg?v=54", // ← Reemplaza con la URL de la imagen
+                category: "basicas",
+                processor: "Intel i5-1235U",
+                gpu: "Intel Iris Xe Graphics",
+                ram: "8GB DDR4",
+                storage: "512GB SSD",
+                display: "15.6\" FHD IPS",
+                price: 1850,
+                badge: "basicas"
+            },
+            {
+                id: 4,
+                brand: "HP",
+                name: "Victus 15",
+                image: "https://microless.com/cdn/products/30ae558cb5413c7158a74ed3d8e3d49f-hi.jpg", // ← Reemplaza con la URL de la imagen
+                category: "gaming",
+                processor: "Intel i5-13420H",
+                gpu: "RTX 3050 6GB",
+                ram: "8GB DDR5",
+                storage: "512GB SSD",
+                display: "15.6\" 144Hz",
+                price: 3050,
+                badge: "gaming"
+            },
+            {
+                id: 5,
+                brand: "HP",
+                name: "Victus 15",
+                image: "https://www.hp.com/content/dam/sites/omen/worldwide/laptops/2022-victus-15-amd/THE%20AMD%20ADVANTAGE@2x.png", // ← Reemplaza con la URL de la imagen
+                category: "gaming",
+                processor: "Intel i7-13620H",
+                gpu: "RTX 5060 8GB",
+                ram: "16GB DDR5",
+                storage: "1TB SSD",
+                display: "15.6\" 144Hz",
+                price: 5290,
+                badge: "gaming"
+            },
+            {
+                id: 6,
+                brand: "MSI",
+                name: "KATANA",
+                image: "https://planetadigitalec.com/cdn/shop/files/713dZHEY2YL._AC_SL1500_1024x1024.jpg?v=1706988458", // ← Reemplaza con la URL de la imagen
+                category: "pro",
+                processor: "RYZEN 9 8945HS",
+                gpu: "RTX 4060",
+                ram: "16GB DDR5",
+                storage: "1TB SSD",
+                display: "15.6\" 144Hz",
+                price: 5200,
+                badge: "pro"
+            },
+            {
+                id: 7,
+                brand: "LENOVO",
+                name: "Think Pad L15",
+                image: "https://m.media-amazon.com/images/I/51E5LUPjzKL._UF1000,1000_QL80_.jpg", // ← Reemplaza con la URL de la imagen
+                category: "pro",
+                processor: "Intel i5 10th gen",
+                gpu: "Intel® UHD Graphics",
+                ram: "32GB DDR4",
+                storage: "512GB SSD",
+                display: "15.6\" 100Hz",
+                price: 1590,
+                badge: "pro"
+            },
+            {
+                id: 8,
+                brand: "LENOVO",
+                name: "Think Pad T15",
+                image: "https://www.greengreenstore.co.uk/cdn/shop/products/img1316-no-logo.jpg?v=1645549024&width=1214", // ← Reemplaza con la URL de la imagen
+                category: "pro",
+                processor: "Intel i5 10th gen",
+                gpu: "Intel® UHD Graphics",
+                ram: "16GB DDR4",
+                storage: "1TB SSD",
+                display: "15.6\" 100Hz FHD",
+                price: 1690,
+                badge: "pro"
+            },
+            {
+                id: 9,
+                brand: "HP",
+                name: "OMEN MAX 16 GAMING",
+                image: "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25813725/Screenshot_2025_01_02_at_10.30.00_AM__2_.jpeg?quality=90&strip=all&crop=0.0089063056644108,0,99.982187388671,100", // ← Reemplaza con la URL de la imagen
+                category: "ultra",
+                processor: "Intel Core Ultra 9",
+                gpu: "RTX 5080",
+                ram: "32GB DDR5",
+                storage: "2TB SSD",
+                display: "16\" 240Hz QHD",
+                price: 10999,
+                badge: "ultra"
+            },
+            {
+                id: 10,
+                brand: "LENOVO",
+                name: "Think Pad T16",
+                image: "https://microless.com/cdn/products/5e2463f4803f635eb6f26182f10a3654-hi.jpg", // ← Reemplaza con la URL de la imagen
+                category: "pro",
+                processor: "Intel i7-13th gen",
+                gpu: "Intel® UHD Graphics",
+                ram: "16GB DDR4",
+                storage: "512GB SSD",
+                display: "16\" 120Hz Tactil",
+                price: 5200,
+                badge: "pro"
+            },
+            {
+                id: 11,
+                brand: "ACER",
+                name: "Predator Helios 300",
+                image: "URL_IMAGEN_AQUI", // ← Reemplaza con la URL de la imagen
+                category: "gaming",
+                processor: "Intel i5-12500H",
+                gpu: "RTX 3050 Ti 4GB",
+                ram: "16GB DDR4",
+                storage: "512GB SSD",
+                display: "15.6\" 144Hz",
+                price: 999,
+                badge: "gaming"
+            },
+            {
+                id: 12,
+                brand: "GIGABYTE",
+                name: "AERO 16",
+                image: "URL_IMAGEN_AQUI", // ← Reemplaza con la URL de la imagen
+                category: "pro",
+                processor: "Intel i7-12700H",
+                gpu: "RTX 3070 Ti 8GB",
+                ram: "32GB DDR4",
+                storage: "1TB SSD",
+                display: "16\" 165Hz 4K",
+                price: 2999,
+                badge: "pro"
+            }
+        ];
+
+        function createLaptopCard(laptop) {
+            const hasImage = laptop.image && laptop.image !== "URL_IMAGEN_AQUI";
+            
+            return `
+                <div class="laptop-card" data-category="${laptop.category}">
+                    <div class="performance-badge badge-${laptop.badge}">${laptop.badge.toUpperCase()}</div>
+                    <div class="laptop-image ${hasImage ? '' : 'no-image'}">
+                        ${hasImage ? `<img src="${laptop.image}" alt="${laptop.brand} ${laptop.name}" onerror="this.parentElement.innerHTML='<div style=\'font-size:4rem;\'>💻</div>';">` : ''}
+                    </div>
+                    <div class="laptop-info">
+                        <div class="laptop-brand">${laptop.brand}</div>
+                        <div class="laptop-name">${laptop.name}</div>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <div class="spec-label">Procesador</div>
+                                <div class="spec-value">${laptop.processor}</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">GPU</div>
+                                <div class="spec-value">${laptop.gpu}</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">RAM</div>
+                                <div class="spec-value">${laptop.ram}</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Almacenamiento</div>
+                                <div class="spec-value">${laptop.storage}</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Pantalla</div>
+                                <div class="spec-value">${laptop.display}</div>
+                            </div>
+                        </div>
+                        <div class="price-section">
+                            <div class="price">${laptop.price.toLocaleString()}</div>
+                            <button class="buy-btn" onclick="buyLaptop('${laptop.name}')">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLaptops(laptopsToShow = laptops) {
+            const grid = document.getElementById('catalogGrid');
+            grid.innerHTML = laptopsToShow.map(createLaptopCard).join('');
+        }
+
+        function filterLaptops(category) {
+            // Actualizar botones activos
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filtrar laptops
+            const filteredLaptops = category === 'all' 
+                ? laptops 
+                : laptops.filter(laptop => laptop.category === category);
+            
+            renderLaptops(filteredLaptops);
+        }
+
+        function buyLaptop(laptopName) {
+            alert(`¡Excelente elección! Has seleccionado: ${laptopName}\n\n¿Te gustaría proceder con la compra?`);
+        }
+
+        // Inicializar catálogo
+        renderLaptops();
+    </script>
+</body>
+</html>
